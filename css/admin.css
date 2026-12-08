@@ -155,3 +155,5 @@ code{font-size:.92em;background:var(--panel);padding:1px 5px;border-radius:3px}
 .login summary{cursor:pointer;color:var(--soft);font-weight:600}
 .tk{display:grid;gap:10px;margin-top:12px}
 .tk .btn{justify-self:start}
+.lembrar{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer}
+.lembrar input{width:18px;height:18px;accent-color:var(--acc)}

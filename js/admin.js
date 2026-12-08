@@ -524,7 +524,8 @@ async function gerar() {
 /* ---------- GitHub: login pelo Netlify e publicação direta no repositório ---------- */
 let GH = null;            /* { repositorio: "usuario/nome", ramo: "main" } vindo de painel.json */
 const TK = "imob-gh-token";
-const token = () => sessionStorage.getItem(TK);
+const token = () => sessionStorage.getItem(TK) || localStorage.getItem(TK);
+const esquecer = () => { sessionStorage.removeItem(TK); localStorage.removeItem(TK); };
 async function api(caminho, opt = {}) {
   const r = await fetch("https://api.github.com/repos/" + GH.repositorio + caminho, { ...opt, cache: "no-store",
     headers: { Authorization: "Bearer " + token(), Accept: opt.raw ? "application/vnd.github.raw+json" : "application/vnd.github+json",
@@ -561,24 +562,25 @@ function pgLogin(msg) {
   app.innerHTML = `
   <section class="bloco login">
     <h1>Entrar no painel</h1>
-    <p class="muted">Use a conta do GitHub com acesso ao site. A sessão termina quando esta aba é fechada.</p>
+    <p class="muted">Use a conta do GitHub com acesso ao site.</p>
     ${msg ? `<p class="erro" role="alert">${esc(msg)}</p>` : ""}
     <button class="btn" id="entrar" type="button">Entrar com GitHub</button>
-    <details><summary>Entrar com chave de acesso</summary>
+    <details open><summary>Entrar com chave de acesso</summary>
       <form id="tk-form" class="tk">
         <label class="field"><span>Chave de acesso do GitHub</span><input name="tk" type="password" autocomplete="off" required placeholder="github_pat_…"></label>
+        <label class="lembrar"><input type="checkbox" name="lembrar" checked> Manter conectado neste computador</label>
         <button class="btn ghost sm" type="submit">Entrar</button>
         <small class="muted">Chave "fine-grained" com permissão Contents: Read and write apenas no repositório ${esc(GH.repositorio)}.</small>
       </form>
     </details>
   </section>`;
-  const ok = async t => {
-    sessionStorage.setItem(TK, t);
+  const ok = async (t, lembrar) => {
+    (lembrar ? localStorage : sessionStorage).setItem(TK, t);
     try { await conferirAcesso(); location.reload(); }
-    catch (err) { sessionStorage.removeItem(TK); pgLogin(err.status === 401 ? "Chave inválida ou expirada." : err.message); }
+    catch (err) { esquecer(); pgLogin(err.status === 401 ? "Chave inválida ou expirada." : err.message); }
   };
   $("#entrar").addEventListener("click", async () => { try { await ok(await entrarGitHub()); } catch (err) { pgLogin(err.message); } });
-  $("#tk-form").addEventListener("submit", e => { e.preventDefault(); ok(e.target.tk.value.trim()); });
+  $("#tk-form").addEventListener("submit", e => { e.preventDefault(); ok(e.target.tk.value.trim(), e.target.lembrar.checked); });
 }
 const b64 = blob => new Promise((res, rej) => { const f = new FileReader(); f.onload = () => res(String(f.result).split(",")[1]); f.onerror = rej; f.readAsDataURL(blob); });
 const jsonArq = v => JSON.stringify(v, null, 2) + "\n";
@@ -627,7 +629,7 @@ async function publicarGitHub() {
   } catch (err) {
     console.error(err); prog.textContent = "";
     toast(err.status === 401 ? "Sua sessão expirou. Entre de novo para publicar." : "Não foi possível publicar. " + err.message, true);
-    if (err.status === 401) { sessionStorage.removeItem(TK); }
+    if (err.status === 401) { esquecer(); }
   } finally { if (document.body.contains(btn)) btn.disabled = false; }
 }
 /* avisa quando o Netlify termina de atualizar o site */
@@ -669,7 +671,7 @@ async function iniciar() {
   if (GH) {
     if (!token()) return pgLogin();
     try { await conferirAcesso(); }
-    catch (err) { if (err.status === 401 || err.status === 403 || err.status === 404) { sessionStorage.removeItem(TK); return pgLogin(err.status === 401 ? "Sua sessão expirou. Entre de novo." : err.status === 404 ? "Repositório " + GH.repositorio + " não encontrado para esta conta." : err.message); } throw err; }
+    catch (err) { if (err.status === 401 || err.status === 403 || err.status === 404) { esquecer(); return pgLogin(err.status === 401 ? "Sua sessão expirou. Entre de novo." : err.status === 404 ? "Repositório " + GH.repositorio + " não encontrado para esta conta." : err.message); } throw err; }
     $("#sair").hidden = false;
     S = await lerGitHub();
     return S;
@@ -677,7 +679,7 @@ async function iniciar() {
   const [c, im, fo] = await Promise.all([get("data/config.json"), get("data/imoveis.json"), get("data/fotos.json")]);
   return S = { config: c, imoveis: prep(im), fotos: fo };
 }
-$("#sair").addEventListener("click", () => { if (sujo && !confirm("Há alterações não salvas neste formulário. Sair mesmo assim?")) return; sujo = false; sessionStorage.removeItem(TK); location.reload(); });
+$("#sair").addEventListener("click", () => { if (sujo && !confirm("Há alterações não salvas neste formulário. Sair mesmo assim?")) return; sujo = false; esquecer(); location.reload(); });
 iniciar().then(async ok => {
   if (!ok) return;
   let r = null;
