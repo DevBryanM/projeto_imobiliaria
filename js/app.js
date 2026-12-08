@@ -175,13 +175,26 @@ function pgInicio() {
   const capa = "cajamar.jpg";
   app.innerHTML = `
   <section class="hero">
+    <div class="hero-stage">
+      <img src="${foto(capa)}" alt="Centro logístico em Cajamar, na Grande São Paulo" fetchpriority="high" width="1600" height="900">
+      <div class="wrap hero-tx">
+        <h1>Imóveis comerciais para locação e venda</h1>
+        <p class="lead">Salas e conjuntos comerciais, lojas, galpões, prédios inteiros e terrenos em São Paulo e região, com dados técnicos e valores em cada anúncio.</p>
+      </div>
+      <span class="credit">${esc(credito(capa))}</span>
+    </div>
     <div class="wrap">
-      <h1>Imóveis comerciais para locação e venda</h1>
-      <p class="lead">Salas e conjuntos comerciais, lojas, galpões, prédios inteiros e terrenos em São Paulo e região, com dados técnicos e valores em cada anúncio.</p>
       <div class="search" id="busca">
-        <div class="search-tabs" role="group" aria-label="Finalidade">
-          <button type="button" data-fin="locacao" aria-pressed="true">Locação</button>
-          <button type="button" data-fin="venda" aria-pressed="false">Venda</button>
+        <div class="search-head">
+          <div class="search-tabs" role="group" aria-label="Finalidade">
+            <button type="button" data-fin="locacao" aria-pressed="true">Locação <span class="n">${cnt("locacao")}</span></button>
+            <button type="button" data-fin="venda" aria-pressed="false">Venda <span class="n">${cnt("venda")}</span></button>
+          </div>
+          <div class="search-code">
+            <label for="cod-in">Tem o código?</label>
+            <form id="cod-form"><input id="cod-in" inputmode="numeric" placeholder="Ex.: 004" autocomplete="off" aria-describedby="cod-err"><button type="submit" aria-label="Ver imóvel pelo código">${ICON.arrow}</button></form>
+            <span class="err" id="cod-err" role="alert"></span>
+          </div>
         </div>
         <form class="search-row" id="busca-form">
           <label class="field"><span>Tipo de imóvel</span><select id="b-tipo">${opt("", "Todos os tipos")}${tipos}</select></label>
@@ -189,17 +202,8 @@ function pgInicio() {
           <label class="field"><span>Metragem</span><select id="b-area">${opt("", "Qualquer metragem")}${faixas}</select></label>
           <button class="btn" type="submit">Buscar imóveis</button>
         </form>
-        <div class="search-code">
-          ${ICON.hash}<label for="cod-in"><b>Tem o código?</b> Vá direto ao imóvel.</label>
-          <form id="cod-form"><input id="cod-in" inputmode="numeric" placeholder="Ex.: 004" autocomplete="off" aria-describedby="cod-err"><button class="btn sm" type="submit">Ver imóvel</button></form>
-          <span class="err" id="cod-err" role="alert"></span>
-        </div>
       </div>
     </div>
-    <figure class="hero-ph wrap">
-      <img src="${foto(capa)}" alt="Centro logístico em Cajamar, na Grande São Paulo" fetchpriority="high" width="1600" height="900">
-      <span class="credit">${esc(credito(capa))}</span>
-    </figure>
   </section>
 
   <section class="sec">
