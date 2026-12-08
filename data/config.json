@@ -2,6 +2,7 @@
   "marca": "Imobiliária Comercial",
   "logo": "",
   "whatsapp": "",
+  "creci": "",
   "contato": {
     "telefone": "",
     "email": "",
@@ -15,8 +16,8 @@
   "categorias": [
     { "id": "salas",    "nome": "Salas e conjuntos comerciais", "curto": "Salas e conjuntos", "singular": "Sala ou conjunto comercial",    "foto": "sala-faria.jpg" },
     { "id": "lojas",    "nome": "Lojas",               "curto": "Lojas",    "singular": "Loja",              "foto": "loja-galeria.jpg" },
-    { "id": "galpoes",  "nome": "Galpões",             "curto": "Galpões",  "singular": "Galpão",            "foto": "cajamar.jpg" },
-    { "id": "predios",  "nome": "Prédios inteiros",    "curto": "Prédios inteiros", "singular": "Prédio inteiro",  "foto": "predio.jpg" },
+    { "id": "galpoes",  "nome": "Galpões",             "curto": "Galpões",  "singular": "Galpão",            "foto": "galpao-interno.jpg" },
+    { "id": "predios",  "nome": "Prédios inteiros",    "curto": "Prédios inteiros", "singular": "Prédio inteiro",  "foto": "alphaville.jpg" },
     { "id": "terrenos", "nome": "Terrenos",            "curto": "Terrenos", "singular": "Terreno", "foto": "terreno.jpg" }
   ],
   "regioes": [

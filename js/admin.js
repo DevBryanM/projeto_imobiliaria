@@ -362,7 +362,7 @@ function pgConfig() {
       <div class="g">
         <label class="field"><span>Nome da imobiliária *</span><input name="marca" required value="${esc(c.marca)}"></label>
         <div class="field"><span>Logotipo</span>
-          <div class="logo-row">${logo ? `<img src="${esc(logo)}" alt="Logotipo atual" class="logo-prev">` : `<span class="muted">Sem logotipo: o site mostra o nome com o símbolo provisório.</span>`}
+          <div class="logo-row">${logo ? `<img src="${esc(logo)}" alt="Logotipo atual" class="logo-prev">` : `<span class="muted">Sem logotipo: o site mostra só o nome da marca.</span>`}
             <label class="btn ghost sm"><input type="file" id="logo" accept="image/png,image/svg+xml,image/jpeg,image/webp" hidden>${logo ? "Trocar" : "Enviar logotipo"}</label>
             ${logo ? `<button type="button" class="btn ghost sm" id="sem-logo">Remover</button>` : ""}</div>
           <small class="muted">PNG ou SVG com fundo transparente, de preferência horizontal.</small></div>
@@ -370,7 +370,8 @@ function pgConfig() {
     </section>
     <section class="bloco"><h2>Contato</h2>
       <div class="g">
-        <label class="field"><span>WhatsApp comercial</span><input name="whatsapp" inputmode="tel" value="${esc(c.whatsapp)}" placeholder="Ex.: 55 11 91234-5678"><small class="muted">Com 55 e DDD. Vazio mostra "Contato comercial a definir".</small></label>
+        <label class="field"><span>WhatsApp comercial</span><input name="whatsapp" inputmode="tel" value="${esc(c.whatsapp)}" placeholder="Ex.: 55 11 91234-5678"><small class="muted">Com 55 e DDD. Vazio: os botões de contato levam ao formulário do site.</small></label>
+        <label class="field"><span>CRECI</span><input name="creci" value="${esc(c.creci || "")}" placeholder="Ex.: 12345-J"><small class="muted">Aparece no rodapé e na página de contato. Vazio: não aparece.</small></label>
         <label class="field"><span>Telefone</span><input name="telefone" inputmode="tel" value="${esc(c.contato.telefone)}"></label>
         <label class="field"><span>E-mail</span><input name="email" type="email" value="${esc(c.contato.email)}"></label>
         <label class="field"><span>Horário de atendimento</span><input name="horario" value="${esc(c.contato.horario)}" placeholder="Ex.: Segunda a sexta, 9h às 18h"></label>
@@ -407,7 +408,7 @@ function pgConfig() {
     if (v("email") && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) { erros.push("E-mail inválido."); form.email.closest(".field").classList.add("bad"); }
     if (erros.length) { $("#err").textContent = erros.join(" "); return; }
     $("#err").textContent = "";
-    Object.assign(D.config, { marca: v("marca"), whatsapp: wa, destaques_na_home: Math.min(24, Math.max(1, +form.destaques.value || 6)) });
+    Object.assign(D.config, { marca: v("marca"), whatsapp: wa, creci: v("creci"), destaques_na_home: Math.min(24, Math.max(1, +form.destaques.value || 6)) });
     D.config.contato = { telefone: v("telefone"), email: v("email"), endereco: v("endereco"), horario: v("horario") };
     D.config.sobre = { apresentacao: v("apresentacao"), atuacao: v("atuacao") };
     sujo = false; await salvar(); marca(); toast("Configurações salvas.");
@@ -562,15 +563,15 @@ function pgLogin(msg) {
   app.innerHTML = `
   <section class="bloco login">
     <h1>Entrar no painel</h1>
-    <p class="muted">Use a conta do GitHub com acesso ao site.</p>
+    <p class="muted">O site fica guardado no GitHub. Para cadastrar e publicar imóveis, entre com a conta do GitHub que tem acesso a ele.</p>
     ${msg ? `<p class="erro" role="alert">${esc(msg)}</p>` : ""}
     <button class="btn" id="entrar" type="button">Entrar com GitHub</button>
-    <details open><summary>Entrar com chave de acesso</summary>
+    <details><summary>Recebeu uma chave de acesso? Entre por aqui</summary>
       <form id="tk-form" class="tk">
-        <label class="field"><span>Chave de acesso do GitHub</span><input name="tk" type="password" autocomplete="off" required placeholder="github_pat_…"></label>
+        <label class="field"><span>Chave de acesso</span><input name="tk" type="password" autocomplete="off" required placeholder="Cole a chave aqui (começa com github_pat_)"></label>
         <label class="lembrar"><input type="checkbox" name="lembrar" checked> Manter conectado neste computador</label>
         <button class="btn ghost sm" type="submit">Entrar</button>
-        <small class="muted">Chave "fine-grained" com permissão Contents: Read and write apenas no repositório ${esc(GH.repositorio)}.</small>
+        <small class="muted">A chave é criada por quem configurou o site e só permite editar este site. Não compartilhe a chave.</small>
       </form>
     </details>
   </section>`;

@@ -53,16 +53,29 @@ img/sm/             as mesmas fotos em 720 px, usadas nos cards
 | Início | `#inicio` |
 | Locação | `#locacao` |
 | Venda | `#venda` |
+| Lista filtrada | `#locacao?tipo=galpoes&amin=5000` (os filtros ficam no endereço e podem ser compartilhados) |
 | Imóvel | `#imovel-001`, `#imovel-002`… |
-| Contato e sobre | `#contato` |
+| Contato | `#contato` |
+
+Parâmetros de filtro no endereço: `tipo`, `regiao`, `bairro`, `amin`/`amax` (m²), `pmin`/`pmax` (R$), `pe` (pé-direito mínimo, em m), `vagas` e `ordem`.
+
+## Formulário de contato (Netlify Forms)
+
+O formulário da página Contato envia as mensagens pelo **Netlify Forms**, sem servidor próprio. O formulário oculto em `index.html` (`name="contato"`) serve para o Netlify reconhecer os campos no deploy.
+
+- **Ativar uma vez:** no Netlify, abra o site, vá em **Forms** e clique em **Enable form detection**. Depois, faça um novo deploy.
+- **Receber por e-mail:** em Forms → Form notifications, adicione o e-mail da equipe.
+- As mensagens também ficam listadas em Forms → contato. Confira no Netlify o limite de envios do plano em uso.
+- Se o envio falhar, o visitante vê o erro e pode tentar de novo, mandar pelo WhatsApp (se configurado) ou copiar a mensagem.
 
 ## Marca, WhatsApp e contato (`data/config.json`)
 
 - `marca`: nome exibido no site.
-- `logo`: caminho de um arquivo de logotipo, por exemplo `"img/logo.svg"`. Vazio mostra o nome com o símbolo provisório.
-- `whatsapp`: apenas dígitos, com 55 e DDD, por exemplo `"5511912345678"`. Vazio mostra "Contato comercial a definir".
-- `contato`: telefone, e-mail, endereço e horário. Campos vazios aparecem como "A definir".
-- `sobre.apresentacao` e `sobre.atuacao`: textos da página Contato e sobre.
+- `logo`: caminho de um arquivo de logotipo, por exemplo `"img/logo.svg"`. Vazio mostra só o nome da marca.
+- `whatsapp`: apenas dígitos, com 55 e DDD, por exemplo `"5511912345678"`. Vazio: os botões de contato levam ao formulário.
+- `creci`: número do CRECI, mostrado no rodapé e na página de contato. Vazio: não aparece.
+- `contato`: telefone, e-mail, endereço e horário. Campos vazios não aparecem no site.
+- `sobre.apresentacao` e `sobre.atuacao`: textos da página Contato. Sem `atuacao`, o site monta uma frase com as categorias.
 - `categorias`: incluir, remover ou renomear tipos de imóvel. O campo `id` é usado no cadastro dos imóveis (`tipo`).
 - `regioes`: ordem em que as regiões aparecem nos filtros.
 - `faixas_area`: opções de metragem da busca da página inicial.
@@ -81,10 +94,10 @@ img/sm/             as mesmas fotos em 720 px, usadas nos cards
 | `vagas` | `20` | `null` quando não se aplica. |
 | `preco` | `98000` | Locação: valor mensal. Venda: valor total. `null` mostra "Sob consulta". |
 | `condominio`, `iptu` | `3500` | Mensais. `null` quando não se aplica. |
-| `pe_direito` | `"12 m livres"` | Texto livre, ou `null`. |
+| `pe_direito` | `"12 m livres"` | Texto livre, ou `null`. O número inicial é usado no filtro de pé-direito dos galpões. |
 | `fotos` | `["foto1.jpg", "foto2.jpg"]` | A primeira é a capa. Coloque o arquivo em `img/` e uma cópia de 720 px em `img/sm/`. |
 | `descricao` | texto | |
-| `caracteristicas` | `[{"nome": "Docas", "valor": "8"}]` | Lista livre: qualquer característica nova entra aqui. |
+| `caracteristicas` | `[{"nome": "Docas", "valor": "8"}]` | Lista livre: qualquer característica nova entra aqui. Alguns nomes viram dado principal no card e no topo do anúncio: galpão usa pé-direito e `Docas`; terreno, `Frente` e `Zoneamento`; sala, vagas e `Andar`; loja, `Frente` e pé-direito; prédio, `Pavimentos` e vagas. |
 | `localizacao` | `{"consulta": "Jardim Belval, Barueri, SP"}` | Usado no link do mapa. Espaço reservado para `lat` e `lng` no futuro. |
 | `destaque` | `true` / `false` | Imóveis em destaque aparecem primeiro na página inicial e nas listagens. |
 | `status` | `"disponivel"`, `"reservado"` ou `"inativo"` | `inativo` tira o anúncio do site sem apagar o cadastro. |
@@ -98,7 +111,6 @@ Operações comuns:
 ## Preparado para as próximas etapas
 
 - **Mapa embutido:** cada imóvel já tem `localizacao`. Hoje o site abre a região no OpenStreetMap. Um mapa dentro da página depende de aprovação do serviço.
-- **Formulário:** hoje monta a mensagem e envia pelo WhatsApp. Envio por e-mail exige um serviço de formulários, que também depende de aprovação.
 - **Atualização automática dos anúncios:** possível se o sistema de gestão da imobiliária exportar os imóveis (XML ou API) e um script converter para este formato.
 - **Endereços sem `#`** (por exemplo `/imovel/001`) e otimização para buscadores dependem da hospedagem definitiva.
 

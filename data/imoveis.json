@@ -30,7 +30,7 @@
     "area": 96, "vagas": 2,
     "preco": 9800, "condominio": 2100, "iptu": 610,
     "pe_direito": "2,70 m",
-    "fotos": ["sala-lounge.jpg", "sala-reuniao.jpg"],
+    "fotos": ["sala-reuniao.jpg", "sala-lounge.jpg"],
     "descricao": "Sala pronta para uso em edifício comercial com recepção compartilhada, copa e dois banheiros privativos. Próxima à estação Faria Lima do metrô e ao eixo de escritórios da Rua dos Pinheiros.",
     "caracteristicas": [
       { "nome": "Andar", "valor": "7º" },
@@ -73,7 +73,7 @@
     "area": 8640, "vagas": 40,
     "preco": 241900, "condominio": 34500, "iptu": null,
     "pe_direito": "12 m livres",
-    "fotos": ["guarulhos.jpg", "hero.jpg", "galpao-interno.jpg"],
+    "fotos": ["galpao-interno.jpg", "guarulhos.jpg"],
     "descricao": "Módulo em condomínio logístico classe A com portaria 24 horas, pátio de manobras compartilhado e acesso direto à Via Dutra. Indicado para distribuição na capital e operações ligadas ao Aeroporto de Guarulhos, a 9 km.",
     "caracteristicas": [
       { "nome": "Área total do condomínio", "valor": "42.300 m²" },
@@ -181,7 +181,7 @@
     "area": 3200, "vagas": 90,
     "preco": 31500000, "condominio": null, "iptu": 9800,
     "pe_direito": "3 m",
-    "fotos": ["predio.jpg", "alphaville.jpg", "predio-vidro.jpg"],
+    "fotos": ["alphaville.jpg", "predio-vidro.jpg", "predio.jpg"],
     "descricao": "Edifício inteiro para sede corporativa, com auditório, subsolo de garagem e gerador. Pode ser ocupado pelo comprador ou locado a um único inquilino. A 1 km da Rod. Castello Branco.",
     "caracteristicas": [
       { "nome": "Área do terreno", "valor": "1.400 m²" },
