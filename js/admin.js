@@ -577,11 +577,15 @@ function pgLogin(msg) {
   const ok = async (t, lembrar) => {
     (lembrar ? localStorage : sessionStorage).setItem(TK, t);
     try { await conferirAcesso(); location.reload(); }
-    catch (err) { esquecer(); pgLogin(err.status === 401 ? "Chave inválida ou expirada." : err.message); }
+    catch (err) { esquecer(); pgLogin(erroLogin(err)); }
   };
   $("#entrar").addEventListener("click", async () => { try { await ok(await entrarGitHub()); } catch (err) { pgLogin(err.message); } });
   $("#tk-form").addEventListener("submit", e => { e.preventDefault(); ok(e.target.tk.value.trim(), e.target.lembrar.checked); });
 }
+const erroLogin = err => err.status === 401 ? "Chave inválida ou expirada. Confira se copiou a chave inteira, que começa com github_pat_."
+  : err.status === 404 ? `Esta chave não tem acesso ao repositório ${GH.repositorio}. Ao criar a chave, em "Repository access" escolha "Only select repositories" e selecione ${GH.repositorio.split("/")[1]}; em "Permissions", deixe "Contents" como "Read and write".`
+  : err.status === 403 ? `Esta chave só pode ler o repositório. Em "Permissions", mude "Contents" para "Read and write".`
+  : err.message;
 const b64 = blob => new Promise((res, rej) => { const f = new FileReader(); f.onload = () => res(String(f.result).split(",")[1]); f.onerror = rej; f.readAsDataURL(blob); });
 const jsonArq = v => JSON.stringify(v, null, 2) + "\n";
 async function lerGitHub() {
@@ -671,7 +675,7 @@ async function iniciar() {
   if (GH) {
     if (!token()) return pgLogin();
     try { await conferirAcesso(); }
-    catch (err) { if (err.status === 401 || err.status === 403 || err.status === 404) { esquecer(); return pgLogin(err.status === 401 ? "Sua sessão expirou. Entre de novo." : err.status === 404 ? "Repositório " + GH.repositorio + " não encontrado para esta conta." : err.message); } throw err; }
+    catch (err) { if (err.status === 401 || err.status === 403 || err.status === 404) { esquecer(); return pgLogin(erroLogin(err)); } throw err; }
     $("#sair").hidden = false;
     S = await lerGitHub();
     return S;
