@@ -121,7 +121,7 @@ function pgInicio() {
     <span class="credit">${esc(credito(capa))}</span>
     <div class="wrap">
       <h1>Imóveis comerciais para alugar e comprar</h1>
-      <p class="lead">Salas, lojas, galpões, prédios e terrenos comerciais em São Paulo e região, com dados técnicos e valores em cada anúncio.</p>
+      <p class="lead">Salas e conjuntos comerciais, lojas, galpões, prédios inteiros e terrenos em São Paulo e região, com dados técnicos e valores em cada anúncio.</p>
       <div class="search" id="busca">
         <div class="search-tabs" role="group" aria-label="Finalidade">
           <button type="button" data-fin="locacao" aria-pressed="true">Alugar</button>
@@ -162,7 +162,7 @@ function pgInicio() {
 
   <section class="sec">
     <div class="wrap">
-      <div class="sec-h"><div><h2>Categorias de imóveis comerciais</h2><p>Escolha o tipo de imóvel e a finalidade.</p></div></div>
+      <div class="sec-h"><div><h2>Categorias de imóveis</h2><p>Escolha o tipo de imóvel e a finalidade.</p></div></div>
       <div class="cats">${CFG.categorias.map(c => {
         const l = at.filter(i => i.tipo === c.id && i.finalidade === "locacao").length;
         const v = at.filter(i => i.tipo === c.id && i.finalidade === "venda").length;

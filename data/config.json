@@ -10,14 +10,14 @@
   },
   "sobre": {
     "apresentacao": "",
-    "atuacao": "Locação e venda de imóveis comerciais: salas, lojas, galpões, prédios e terrenos."
+    "atuacao": "Locação e venda de salas e conjuntos comerciais, lojas, galpões, prédios inteiros e terrenos."
   },
   "categorias": [
-    { "id": "salas",    "nome": "Salas comerciais",    "curto": "Salas",    "singular": "Sala comercial",    "foto": "sala-faria.jpg" },
+    { "id": "salas",    "nome": "Salas e conjuntos comerciais", "curto": "Salas e conjuntos", "singular": "Sala ou conjunto comercial",    "foto": "sala-faria.jpg" },
     { "id": "lojas",    "nome": "Lojas",               "curto": "Lojas",    "singular": "Loja",              "foto": "loja-galeria.jpg" },
     { "id": "galpoes",  "nome": "Galpões",             "curto": "Galpões",  "singular": "Galpão",            "foto": "cajamar.jpg" },
-    { "id": "predios",  "nome": "Prédios comerciais",  "curto": "Prédios",  "singular": "Prédio comercial",  "foto": "predio.jpg" },
-    { "id": "terrenos", "nome": "Terrenos comerciais", "curto": "Terrenos", "singular": "Terreno comercial", "foto": "terreno.jpg" }
+    { "id": "predios",  "nome": "Prédios inteiros",    "curto": "Prédios inteiros", "singular": "Prédio inteiro",  "foto": "predio.jpg" },
+    { "id": "terrenos", "nome": "Terrenos",            "curto": "Terrenos", "singular": "Terreno", "foto": "terreno.jpg" }
   ],
   "regioes": [
     "São Paulo – Centro",
