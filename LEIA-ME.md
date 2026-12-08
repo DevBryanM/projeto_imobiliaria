@@ -16,12 +16,15 @@ Como funciona: as alterações ficam guardadas como rascunho no navegador em que
 
 Quando `painel.json` aponta para um repositório do GitHub (`"repositorio": "usuario/nome"`), o painel pede login ("Entrar com GitHub") e o botão **Publicar no site** grava as alterações direto no repositório. O Netlify, ligado ao repositório, atualiza o site sozinho em 1 a 2 minutos. Só entra quem tem permissão de escrita no repositório. A sessão termina quando a aba é fechada.
 
-Configuração, feita uma vez:
-1. Site no Netlify ligado ao repositório (Site configuration → Build & deploy → Link repository). Sem comando de build: o `netlify.toml` já define a pasta.
-2. No GitHub: Settings → Developer settings → OAuth Apps → New OAuth App. Homepage URL: o endereço do site. Authorization callback URL: `https://api.netlify.com/auth/done`. Gere o Client secret.
-3. No Netlify: Site configuration → Access & security → OAuth → Install provider → GitHub, com o Client ID e o Client secret do passo 2.
+Como entrar (forma em uso): "Entrar com chave de acesso", com uma chave fine-grained do GitHub criada em github.com/settings/personal-access-tokens/new:
+- Repository access: Only select repositories → projeto_imobiliaria
+- Permissions → Contents: Read and write
 
-Alternativa ao passo 2 e 3: "Entrar com chave de acesso", usando uma chave fine-grained do GitHub com permissão Contents (Read and write) só neste repositório.
+Com "Manter conectado neste computador" marcado, a chave fica guardada só neste navegador; o botão "Sair" apaga. Se a chave vazar ou vencer, apague-a no GitHub e crie outra.
+
+O botão "Entrar com GitHub" só funciona depois de instalar o provedor OAuth do GitHub no Netlify (OAuth App no GitHub com callback `https://api.netlify.com/auth/done` + Client ID e secret no Netlify). Opcional.
+
+O site é publicado pelo Netlify a partir do ramo `main`. O repositório é público porque, no plano gratuito, o Netlify só publica repositórios privados quando todas as alterações vêm de membros da conta.
 
 Sem `painel.json` (ou com `repositorio` vazio), o painel volta ao modo de pacote: gera o `.zip` para arrastar no Netlify.
 
