@@ -1,0 +1,15 @@
+# Site estático: não há etapa de build. O Netlify publica a pasta como está a cada alteração no GitHub.
+[build]
+  publish = "."
+  command = ""
+
+[[headers]]
+  for = "/admin.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "no-cache"

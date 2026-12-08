@@ -1,0 +1,39 @@
+{
+  "marca": "Imobiliária Comercial",
+  "logo": "",
+  "whatsapp": "",
+  "contato": {
+    "telefone": "",
+    "email": "",
+    "endereco": "",
+    "horario": ""
+  },
+  "sobre": {
+    "apresentacao": "",
+    "atuacao": "Locação e venda de imóveis comerciais: salas, lojas, galpões, prédios e terrenos."
+  },
+  "categorias": [
+    { "id": "salas",    "nome": "Salas comerciais",    "curto": "Salas",    "singular": "Sala comercial",    "foto": "sala-faria.jpg" },
+    { "id": "lojas",    "nome": "Lojas",               "curto": "Lojas",    "singular": "Loja",              "foto": "loja-galeria.jpg" },
+    { "id": "galpoes",  "nome": "Galpões",             "curto": "Galpões",  "singular": "Galpão",            "foto": "cajamar.jpg" },
+    { "id": "predios",  "nome": "Prédios comerciais",  "curto": "Prédios",  "singular": "Prédio comercial",  "foto": "predio.jpg" },
+    { "id": "terrenos", "nome": "Terrenos comerciais", "curto": "Terrenos", "singular": "Terreno comercial", "foto": "terreno.jpg" }
+  ],
+  "regioes": [
+    "São Paulo – Centro",
+    "São Paulo – Zona Oeste",
+    "São Paulo – Zona Sul",
+    "São Paulo – Zona Norte",
+    "Guarulhos",
+    "Oeste da Grande SP",
+    "Eixo Anhanguera"
+  ],
+  "faixas_area": [
+    { "rotulo": "Até 200 m²",              "min": 0,     "max": 200 },
+    { "rotulo": "200 a 1.000 m²",          "min": 200,   "max": 1000 },
+    { "rotulo": "1.000 a 5.000 m²",        "min": 1000,  "max": 5000 },
+    { "rotulo": "5.000 a 20.000 m²",       "min": 5000,  "max": 20000 },
+    { "rotulo": "Acima de 20.000 m²",      "min": 20000, "max": null }
+  ],
+  "destaques_na_home": 6
+}

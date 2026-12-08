@@ -1,0 +1,19 @@
+{
+  "hero.jpg":           { "autor": "GJG00",                "licenca": "CC BY-SA 4.0",    "fonte": "https://commons.wikimedia.org/wiki/File:Bedford_Link_Logistics_Park_(5_of_13).jpg" },
+  "guarulhos.jpg":      { "autor": "Downtowngal",          "licenca": "CC BY-SA 3.0",    "fonte": "https://commons.wikimedia.org/wiki/File:Loading_bays,_Vernon,_California.jpg" },
+  "cajamar.jpg":        { "autor": "Fcrus",                "licenca": "CC BY-SA 4.0",    "fonte": "https://commons.wikimedia.org/wiki/File:Logistica-cajamar.jpg" },
+  "jundiai.jpg":        { "autor": "David Howard",         "licenca": "CC BY-SA 2.0",    "fonte": "https://commons.wikimedia.org/wiki/File:New_logistics_park_on_Brickhill_Road_-_geograph.org.uk_-_7597876.jpg" },
+  "sala-paulista.jpg":  { "autor": "Ged Carroll",          "licenca": "CC BY 2.0",       "fonte": "https://commons.wikimedia.org/wiki/File:Empty_office.jpg" },
+  "sala-faria.jpg":     { "autor": "Nguyendinhtruong2020", "licenca": "CC BY-SA 4.0",    "fonte": "https://commons.wikimedia.org/wiki/File:Winplace-coworking-space.jpg" },
+  "loja.jpg":           { "autor": "Qviri",                "licenca": "CC BY-SA 4.0",    "fonte": "https://commons.wikimedia.org/wiki/File:Empty_interior_of_Parkdale_Dollarama,_September_2026.jpg" },
+  "predio.jpg":         { "autor": "Zoran Zoran",          "licenca": "CC0",             "fonte": "https://commons.wikimedia.org/wiki/File:Belgrade,_Office_Building_at_Sremska_5-7_by_Zoran_Zoran_2016_(Unsplash).jpg" },
+  "terreno.jpg":        { "autor": "4300streetcar",        "licenca": "CC BY 4.0",       "fonte": "https://commons.wikimedia.org/wiki/File:Vacant_lot_in_front_of_Brockton_Station_Dec_2024.jpg" },
+  "sala-reuniao.jpg":   { "autor": "MichaelHolemans",      "licenca": "CC BY-SA 4.0",    "fonte": "https://commons.wikimedia.org/wiki/File:CBR_Building_meeting_room_interior.jpg" },
+  "galpao-interno.jpg": { "autor": "Adamhallgmbh",         "licenca": "CC BY-SA 3.0 de", "fonte": "https://commons.wikimedia.org/wiki/File:Adam_Hall_Lager.JPG" },
+  "sala-lounge.jpg":    { "autor": "Dan Gold",             "licenca": "CC0",             "fonte": "https://commons.wikimedia.org/wiki/File:Casual_Meeting_Room_(Unsplash).jpg" },
+  "predio-vidro.jpg":   { "autor": "Mike Wilson",          "licenca": "CC0",             "fonte": "https://commons.wikimedia.org/wiki/File:Dark_glass_facade_(Unsplash).jpg" },
+  "alphaville.jpg":     { "autor": "Cleitonrauber",        "licenca": "CC BY-SA 4.0",    "fonte": "https://commons.wikimedia.org/wiki/File:Alphaville_Skyline.jpg" },
+  "terreno-patio.jpg":  { "autor": "habiloid",             "licenca": "CC BY-SA 2.0",    "fonte": "https://commons.wikimedia.org/wiki/File:Vacant_lot,_Wakefield_Road_(A638),_Millbridge,_Liversedge_-_geograph.org.uk_-_8373786.jpg" },
+  "loja-galeria.jpg":   { "autor": "Mr Ignavy",            "licenca": "CC BY-SA 2.0",    "fonte": "https://commons.wikimedia.org/wiki/File:Multiple_vacant_retail_units_-_geograph.org.uk_-_7355750.jpg" },
+  "loja-shopping.jpg":  { "autor": "Mr Ignavy",            "licenca": "CC BY-SA 2.0",    "fonte": "https://commons.wikimedia.org/wiki/File:Vacant_retail_units_-_Grafton_Centre_-_geograph.org.uk_-_8404426.jpg" }
+}

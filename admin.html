@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel · Imobiliária Comercial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="adm-body">
+
+<header class="adm-top">
+  <div class="adm-wrap adm-top-in">
+    <a class="brand" href="#imoveis"><i aria-hidden="true"></i><span data-brand>Imobiliária Comercial</span><small>Painel</small></a>
+    <nav class="adm-nav" aria-label="Painel">
+      <a href="#imoveis" data-nav="imoveis">Imóveis</a>
+      <a href="#config" data-nav="config">Configurações</a>
+      <a href="#publicar" data-nav="publicar">Publicar <b class="count" id="count" hidden></b></a>
+    </nav>
+    <a class="adm-site" href="index.html" target="_blank" rel="noopener">Ver site</a>
+    <button class="adm-sair" id="sair" type="button" hidden>Sair</button>
+  </div>
+</header>
+
+<div class="adm-wrap" id="aviso"></div>
+<main id="adm" class="adm-wrap" tabindex="-1">
+  <p class="loading">Carregando…</p>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

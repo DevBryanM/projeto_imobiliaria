@@ -1,0 +1,259 @@
+[
+  {
+    "codigo": "001",
+    "titulo": "Andar corporativo na Av. Paulista",
+    "finalidade": "locacao",
+    "tipo": "salas",
+    "cidade": "São Paulo", "bairro": "Bela Vista", "regiao": "São Paulo – Centro",
+    "area": 620, "vagas": 12,
+    "preco": 68200, "condominio": 15500, "iptu": 4300,
+    "pe_direito": "2,80 m",
+    "fotos": ["sala-paulista.jpg", "sala-reuniao.jpg", "predio-vidro.jpg"],
+    "descricao": "Andar inteiro em edifício corporativo na Av. Paulista, entregue em planta livre com forro modular, piso elevado e janelas nas quatro faces. A 300 m da estação Trianon-Masp do metrô, com portaria 24 horas e controle de acesso por catracas.",
+    "caracteristicas": [
+      { "nome": "Andar", "valor": "14º, andar inteiro" },
+      { "nome": "Ar-condicionado", "valor": "Central, VRF" },
+      { "nome": "Piso", "valor": "Elevado, com carpete" },
+      { "nome": "Banheiros", "valor": "4, sendo 2 PNE" },
+      { "nome": "Transporte", "valor": "Metrô Trianon-Masp a 300 m" }
+    ],
+    "localizacao": { "consulta": "Bela Vista, São Paulo, SP" },
+    "destaque": true,
+    "status": "disponivel"
+  },
+  {
+    "codigo": "002",
+    "titulo": "Sala comercial em Pinheiros",
+    "finalidade": "locacao",
+    "tipo": "salas",
+    "cidade": "São Paulo", "bairro": "Pinheiros", "regiao": "São Paulo – Zona Oeste",
+    "area": 96, "vagas": 2,
+    "preco": 9800, "condominio": 2100, "iptu": 610,
+    "pe_direito": "2,70 m",
+    "fotos": ["sala-lounge.jpg", "sala-reuniao.jpg"],
+    "descricao": "Sala pronta para uso em edifício comercial com recepção compartilhada, copa e dois banheiros privativos. Próxima à estação Faria Lima do metrô e ao eixo de escritórios da Rua dos Pinheiros.",
+    "caracteristicas": [
+      { "nome": "Andar", "valor": "7º" },
+      { "nome": "Ar-condicionado", "valor": "Split, instalado" },
+      { "nome": "Banheiros", "valor": "2 privativos" },
+      { "nome": "Copa", "valor": "Sim" },
+      { "nome": "Transporte", "valor": "Metrô Faria Lima a 500 m" }
+    ],
+    "localizacao": { "consulta": "Pinheiros, São Paulo, SP" },
+    "destaque": false,
+    "status": "disponivel"
+  },
+  {
+    "codigo": "003",
+    "titulo": "Loja de rua em Moema",
+    "finalidade": "locacao",
+    "tipo": "lojas",
+    "cidade": "São Paulo", "bairro": "Moema", "regiao": "São Paulo – Zona Sul",
+    "area": 380, "vagas": 8,
+    "preco": 32000, "condominio": null, "iptu": 2100,
+    "pe_direito": "5 m",
+    "fotos": ["loja.jpg", "loja-shopping.jpg"],
+    "descricao": "Salão comercial amplo com 14 m de frente para avenida movimentada, pé-direito alto e estacionamento para clientes. Indicado para varejo, farmácia, clínica ou showroom.",
+    "caracteristicas": [
+      { "nome": "Frente", "valor": "14 m" },
+      { "nome": "Banheiros", "valor": "2, sendo 1 PNE" },
+      { "nome": "Depósito", "valor": "Nos fundos, 40 m²" },
+      { "nome": "Energia", "valor": "Trifásica" }
+    ],
+    "localizacao": { "consulta": "Moema, São Paulo, SP" },
+    "destaque": true,
+    "status": "disponivel"
+  },
+  {
+    "codigo": "004",
+    "titulo": "Módulo em condomínio logístico na Via Dutra",
+    "finalidade": "locacao",
+    "tipo": "galpoes",
+    "cidade": "Guarulhos", "bairro": "Bonsucesso", "regiao": "Guarulhos",
+    "area": 8640, "vagas": 40,
+    "preco": 241900, "condominio": 34500, "iptu": null,
+    "pe_direito": "12 m livres",
+    "fotos": ["guarulhos.jpg", "hero.jpg", "galpao-interno.jpg"],
+    "descricao": "Módulo em condomínio logístico classe A com portaria 24 horas, pátio de manobras compartilhado e acesso direto à Via Dutra. Indicado para distribuição na capital e operações ligadas ao Aeroporto de Guarulhos, a 9 km.",
+    "caracteristicas": [
+      { "nome": "Área total do condomínio", "valor": "42.300 m²" },
+      { "nome": "Docas", "valor": "12, com niveladoras" },
+      { "nome": "Piso", "valor": "6 t/m², alta planicidade" },
+      { "nome": "Escritórios", "valor": "620 m² em mezanino" },
+      { "nome": "Segurança", "valor": "Portaria e CFTV 24 h" }
+    ],
+    "localizacao": { "consulta": "Bonsucesso, Guarulhos, SP" },
+    "destaque": true,
+    "status": "disponivel"
+  },
+  {
+    "codigo": "005",
+    "titulo": "Galpão logístico na Rod. Anhanguera",
+    "finalidade": "locacao",
+    "tipo": "galpoes",
+    "cidade": "Cajamar", "bairro": "Polvilho", "regiao": "Eixo Anhanguera",
+    "area": 21300, "vagas": 60,
+    "preco": null, "condominio": null, "iptu": null,
+    "pe_direito": "12 m livres",
+    "fotos": ["cajamar.jpg", "galpao-interno.jpg", "guarulhos.jpg"],
+    "descricao": "Galpão monousuário de grande porte com docas nos dois lados, pátio exclusivo para carretas e área para expansão. A 3 km do Rodoanel, em polo consolidado de centros de distribuição de varejo e e-commerce.",
+    "caracteristicas": [
+      { "nome": "Área do terreno", "valor": "48.000 m²" },
+      { "nome": "Docas", "valor": "24, cross-docking" },
+      { "nome": "Pátio de carretas", "valor": "Exclusivo, 52 posições" },
+      { "nome": "Energia", "valor": "Cabine primária 1.500 kVA" },
+      { "nome": "Sprinklers", "valor": "Sistema ESFR" }
+    ],
+    "localizacao": { "consulta": "Polvilho, Cajamar, SP" },
+    "destaque": false,
+    "status": "disponivel"
+  },
+  {
+    "codigo": "006",
+    "titulo": "Prédio corporativo na Vila Olímpia",
+    "finalidade": "locacao",
+    "tipo": "predios",
+    "cidade": "São Paulo", "bairro": "Vila Olímpia", "regiao": "São Paulo – Zona Sul",
+    "area": 2450, "vagas": 55,
+    "preco": 245000, "condominio": null, "iptu": 18000,
+    "pe_direito": "3 m",
+    "fotos": ["predio-vidro.jpg", "predio.jpg", "sala-paulista.jpg"],
+    "descricao": "Edifício inteiro para uso de um único inquilino, com fachada em vidro, lajes livres e gerador para todo o prédio. Ideal para sede corporativa próxima à Av. Faria Lima e à Marginal Pinheiros.",
+    "caracteristicas": [
+      { "nome": "Pavimentos", "valor": "5 + térreo" },
+      { "nome": "Elevadores", "valor": "2" },
+      { "nome": "Gerador", "valor": "100% do prédio" },
+      { "nome": "Ar-condicionado", "valor": "Central" }
+    ],
+    "localizacao": { "consulta": "Vila Olímpia, São Paulo, SP" },
+    "destaque": false,
+    "status": "disponivel"
+  },
+  {
+    "codigo": "007",
+    "titulo": "Conjunto mobiliado na Vila Olímpia",
+    "finalidade": "venda",
+    "tipo": "salas",
+    "cidade": "São Paulo", "bairro": "Vila Olímpia", "regiao": "São Paulo – Zona Sul",
+    "area": 142, "vagas": 3,
+    "preco": 2350000, "condominio": 3100, "iptu": 980,
+    "pe_direito": "2,70 m",
+    "fotos": ["sala-faria.jpg", "sala-lounge.jpg", "sala-reuniao.jpg"],
+    "descricao": "Conjunto montado com recepção, duas salas de reunião em vidro e estações para 18 pessoas. Vendido com mobiliário e infraestrutura de rede, pronto para operar.",
+    "caracteristicas": [
+      { "nome": "Andar", "valor": "9º" },
+      { "nome": "Salas de reunião", "valor": "2" },
+      { "nome": "Estações de trabalho", "valor": "18" },
+      { "nome": "Mobiliário", "valor": "Incluso na venda" }
+    ],
+    "localizacao": { "consulta": "Vila Olímpia, São Paulo, SP" },
+    "destaque": true,
+    "status": "disponivel"
+  },
+  {
+    "codigo": "008",
+    "titulo": "Galpão industrial em Jundiaí",
+    "finalidade": "venda",
+    "tipo": "galpoes",
+    "cidade": "Jundiaí", "bairro": "Distrito Industrial", "regiao": "Eixo Anhanguera",
+    "area": 6200, "vagas": 30,
+    "preco": 23500000, "condominio": null, "iptu": null,
+    "pe_direito": "10 m livres",
+    "fotos": ["jundiai.jpg", "galpao-interno.jpg"],
+    "descricao": "Imóvel industrial pronto para operação, com cabine primária, ponte rolante e terreno com área livre para ampliação. Matrícula própria, zoneamento industrial e acesso a 2 km da Rod. dos Bandeirantes.",
+    "caracteristicas": [
+      { "nome": "Área do terreno", "valor": "14.500 m²" },
+      { "nome": "Docas", "valor": "6" },
+      { "nome": "Ponte rolante", "valor": "10 t" },
+      { "nome": "Energia", "valor": "Cabine primária 750 kVA" },
+      { "nome": "Zoneamento", "valor": "Industrial (ZI)" }
+    ],
+    "localizacao": { "consulta": "Distrito Industrial, Jundiaí, SP" },
+    "destaque": true,
+    "status": "disponivel"
+  },
+  {
+    "codigo": "009",
+    "titulo": "Edifício comercial em Alphaville",
+    "finalidade": "venda",
+    "tipo": "predios",
+    "cidade": "Barueri", "bairro": "Alphaville", "regiao": "Oeste da Grande SP",
+    "area": 3200, "vagas": 90,
+    "preco": 31500000, "condominio": null, "iptu": 9800,
+    "pe_direito": "3 m",
+    "fotos": ["predio.jpg", "alphaville.jpg", "predio-vidro.jpg"],
+    "descricao": "Edifício inteiro para sede corporativa, com auditório, subsolo de garagem e gerador. Pode ser ocupado pelo comprador ou locado a um único inquilino. A 1 km da Rod. Castello Branco.",
+    "caracteristicas": [
+      { "nome": "Área do terreno", "valor": "1.400 m²" },
+      { "nome": "Pavimentos", "valor": "6 + térreo" },
+      { "nome": "Elevadores", "valor": "3" },
+      { "nome": "Auditório", "valor": "80 lugares" },
+      { "nome": "Gerador", "valor": "100% do prédio" }
+    ],
+    "localizacao": { "consulta": "Alphaville, Barueri, SP" },
+    "destaque": false,
+    "status": "disponivel"
+  },
+  {
+    "codigo": "010",
+    "titulo": "Terreno industrial em Cumbica",
+    "finalidade": "venda",
+    "tipo": "terrenos",
+    "cidade": "Guarulhos", "bairro": "Cumbica", "regiao": "Guarulhos",
+    "area": 12000, "vagas": null,
+    "preco": 14400000, "condominio": null, "iptu": null,
+    "pe_direito": null,
+    "fotos": ["terreno.jpg", "terreno-patio.jpg"],
+    "descricao": "Terreno plano e cercado, com acesso para carretas, em zona industrial próxima ao Aeroporto de Guarulhos. Indicado para galpão construído sob medida ou pátio de veículos.",
+    "caracteristicas": [
+      { "nome": "Frente", "valor": "85 m" },
+      { "nome": "Topografia", "valor": "Plana" },
+      { "nome": "Zoneamento", "valor": "Industrial" },
+      { "nome": "Infraestrutura", "valor": "Água, esgoto e energia na rua" },
+      { "nome": "Documentação", "valor": "Matrícula individual" }
+    ],
+    "localizacao": { "consulta": "Cumbica, Guarulhos, SP" },
+    "destaque": true,
+    "status": "disponivel"
+  },
+  {
+    "codigo": "011",
+    "titulo": "Terreno comercial em Tamboré",
+    "finalidade": "venda",
+    "tipo": "terrenos",
+    "cidade": "Barueri", "bairro": "Tamboré", "regiao": "Oeste da Grande SP",
+    "area": 2800, "vagas": null,
+    "preco": null, "condominio": null, "iptu": null,
+    "pe_direito": null,
+    "fotos": ["terreno-patio.jpg", "alphaville.jpg"],
+    "descricao": "Terreno de esquina em área de uso comercial, com frente para duas vias. Adequado para loja de grande formato, centro comercial ou edifício de escritórios.",
+    "caracteristicas": [
+      { "nome": "Frente", "valor": "48 m + 60 m (esquina)" },
+      { "nome": "Topografia", "valor": "Leve aclive" },
+      { "nome": "Zoneamento", "valor": "Comercial" }
+    ],
+    "localizacao": { "consulta": "Tamboré, Barueri, SP" },
+    "destaque": false,
+    "status": "reservado"
+  },
+  {
+    "codigo": "012",
+    "titulo": "Loja em centro comercial em Santana",
+    "finalidade": "venda",
+    "tipo": "lojas",
+    "cidade": "São Paulo", "bairro": "Santana", "regiao": "São Paulo – Zona Norte",
+    "area": 210, "vagas": 4,
+    "preco": 3900000, "condominio": 1800, "iptu": 1400,
+    "pe_direito": "4 m",
+    "fotos": ["loja-galeria.jpg", "loja-shopping.jpg"],
+    "descricao": "Loja térrea com vitrine em vidro em centro comercial com fluxo constante, perto da estação Santana do metrô. Entregue vazia, com piso e forro prontos.",
+    "caracteristicas": [
+      { "nome": "Vitrine", "valor": "12 m lineares" },
+      { "nome": "Banheiro", "valor": "1 privativo" },
+      { "nome": "Transporte", "valor": "Metrô Santana a 400 m" }
+    ],
+    "localizacao": { "consulta": "Santana, São Paulo, SP" },
+    "destaque": false,
+    "status": "disponivel"
+  }
+]
