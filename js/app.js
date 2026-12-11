@@ -31,6 +31,8 @@ const PREVIA = /[?&]previa\b/.test(location.search);
 const BLOBS = {};
 const foto = (f, sm) => BLOBS[f] ? (sm && BLOBS[f].sm) || BLOBS[f].big : "img/" + (sm ? "sm/" : "") + f;
 const logoSrc = p => BLOBS[String(p).replace(/^img\//, "")]?.big || p;
+/* símbolo da Veltron: três blocos; o do meio recorta os outros dois com um respiro */
+const simbolo = (id, cls = "mk") => `<svg class="${cls}" viewBox="0 0 168 184" aria-hidden="true"><defs><mask id="${id}"><rect x="-10" y="-10" width="190" height="200" fill="#fff"/><rect x="-7" y="41" width="111" height="124" fill="#000"/></mask></defs><g mask="url(#${id})"><rect x="54" width="114" height="55"/><rect x="57" y="128" width="111" height="56"/></g><rect y="48" width="97" height="110"/></svg>`;
 const credito = f => { const c = FOTOS[f]; return c ? `Foto: ${c.autor}, ${c.licenca}` : ""; };
 const cat = id => CFG.categorias.find(c => c.id === id) || { id, nome: id, curto: id, singular: id, foto: "" };
 const ativos = () => IMOVEIS.filter(i => i.status !== "inativo");
@@ -172,13 +174,14 @@ function pgInicio() {
   const tipos = CFG.categorias.map(c => opt(c.id, c.nome)).join("");
   const regs = regioesDe(at).map(r => opt(r, r)).join("");
   const faixas = CFG.faixas_area.map((f, k) => opt(k, f.rotulo)).join("");
-  const capa = "cajamar.jpg";
+  const capa = "capa-torre.jpg";
   app.innerHTML = `
   <section class="hero">
     <div class="hero-stage">
-      <img src="${foto(capa)}" alt="Centro logístico em Cajamar, na Grande São Paulo" fetchpriority="high" width="1600" height="900">
+      <img src="${foto(capa)}" alt="Edifício comercial de vidro iluminado ao entardecer" fetchpriority="high" width="1800" height="1200">
       <div class="wrap hero-tx">
-        <h1>Imóveis comerciais para locação e venda</h1>
+        <p class="eyebrow">Imóveis comerciais · Locação e venda</p>
+        <h1>Espaços para fazer negócios.</h1>
         <p class="lead">Salas e conjuntos comerciais, lojas, galpões, prédios inteiros e terrenos em São Paulo e região, com dados técnicos e valores em cada anúncio.</p>
       </div>
       <span class="credit">${esc(credito(capa))}</span>
@@ -209,9 +212,9 @@ function pgInicio() {
   <section class="sec">
     <div class="wrap">
       <div class="split">
-        <a class="door" href="#locacao" data-reset="locacao"><img src="${foto("sala-paulista.jpg", true)}" alt="" loading="lazy">
+        <a class="door sign" href="#locacao" data-reset="locacao"><img src="${foto("placa-veltron.jpg")}" alt="" loading="lazy">
           <div><h2>Locação</h2><p>${plural(cnt("locacao"), "imóvel comercial", "imóveis comerciais")} para locação</p><span class="go">Ver imóveis para locação ${ICON.arrow}</span></div></a>
-        <a class="door" href="#venda" data-reset="venda"><img src="${foto("predio-vidro.jpg", true)}" alt="" loading="lazy">
+        <a class="door" href="#venda" data-reset="venda"><img src="${foto("torre-venda.jpg", true)}" alt="" loading="lazy">
           <div><h2>Venda</h2><p>${plural(cnt("venda"), "imóvel comercial", "imóveis comerciais")} à venda</p><span class="go">Ver imóveis à venda ${ICON.arrow}</span></div></a>
       </div>
     </div>
@@ -240,9 +243,10 @@ function pgInicio() {
   </section>
 
   <section class="cta">
+    ${simbolo("mk-cta", "cta-mk")}
     <div class="wrap">
       <div><h2>Procurando um imóvel comercial específico?</h2><p>Conte o tipo, a região e a metragem que a sua empresa precisa. A equipe comercial indica as opções disponíveis.</p></div>
-      ${zap() ? btnZap("Olá! Estou procurando um imóvel comercial.", "Falar com a equipe") : btnForm("Pedir uma busca sob medida")}
+      ${zap() ? btnZap("Olá! Estou procurando um imóvel comercial.", "Falar com a equipe", "inv") : btnForm("Pedir uma busca sob medida", "inv")}
     </div>
   </section>`;
 
@@ -617,10 +621,11 @@ function pgContato() {
 /* ---------- rodapé ---------- */
 function rodape() {
   const ct = CFG.contato || {};
-  const usados = new Set(["cajamar.jpg", "sala-paulista.jpg", "predio-vidro.jpg", ...CFG.categorias.map(c => c.foto), ...IMOVEIS.flatMap(i => i.fotos)]);
+  const usados = new Set(["capa-torre.jpg", "torre-venda.jpg", ...CFG.categorias.map(c => c.foto), ...IMOVEIS.flatMap(i => i.fotos)]);
   document.getElementById("foot").innerHTML = `
   <div class="wrap foot-in">
-    <div><a class="brand" href="#inicio">${CFG.logo ? `<img src="${esc(logoSrc(CFG.logo))}" alt="${esc(CFG.marca)}">` : `<span>${esc(CFG.marca)}</span>`}</a>
+    <div><a class="brand" href="#inicio" aria-label="${esc(CFG.marca)}, página inicial">${CFG.logo ? `<img src="${esc(logoSrc(CFG.logo))}" alt="${esc(CFG.marca)}">` : `${simbolo("mk-foot")}<span class="wm"><b>${esc(CFG.marca)}</b><small>Imóveis comerciais</small></span>`}</a>
+      <p class="slogan">Espaços para fazer negócios.</p>
       <p class="about-t">${esc((CFG.sobre && CFG.sobre.atuacao) || "")}</p>
       ${CFG.creci ? `<p class="creci">CRECI ${esc(CFG.creci)}</p>` : ""}</div>
     <div><h2>Imóveis</h2><ul><li><a href="#locacao" data-reset="locacao">Locação</a></li><li><a href="#venda" data-reset="venda">Venda</a></li><li><a href="#inicio" data-focus-cod>Busca por código</a></li></ul></div>

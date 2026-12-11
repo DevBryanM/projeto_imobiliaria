@@ -15,5 +15,7 @@
   "alphaville.jpg":     { "autor": "Cleitonrauber",        "licenca": "CC BY-SA 4.0",    "fonte": "https://commons.wikimedia.org/wiki/File:Alphaville_Skyline.jpg" },
   "terreno-patio.jpg":  { "autor": "habiloid",             "licenca": "CC BY-SA 2.0",    "fonte": "https://commons.wikimedia.org/wiki/File:Vacant_lot,_Wakefield_Road_(A638),_Millbridge,_Liversedge_-_geograph.org.uk_-_8373786.jpg" },
   "loja-galeria.jpg":   { "autor": "Mr Ignavy",            "licenca": "CC BY-SA 2.0",    "fonte": "https://commons.wikimedia.org/wiki/File:Multiple_vacant_retail_units_-_geograph.org.uk_-_7355750.jpg" },
-  "loja-shopping.jpg":  { "autor": "Mr Ignavy",            "licenca": "CC BY-SA 2.0",    "fonte": "https://commons.wikimedia.org/wiki/File:Vacant_retail_units_-_Grafton_Centre_-_geograph.org.uk_-_8404426.jpg" }
+  "loja-shopping.jpg":  { "autor": "Mr Ignavy",            "licenca": "CC BY-SA 2.0",    "fonte": "https://commons.wikimedia.org/wiki/File:Vacant_retail_units_-_Grafton_Centre_-_geograph.org.uk_-_8404426.jpg" },
+  "capa-torre.jpg":     { "autor": "Dietmar Rabich",       "licenca": "CC BY-SA 4.0",    "fonte": "https://commons.wikimedia.org/wiki/File:M%C3%BCnster,_LVM,_B%C3%BCrogeb%C3%A4ude_--_2013_--_5149-51.jpg" },
+  "torre-venda.jpg":    { "autor": "Dietmar Rabich",       "licenca": "CC BY-SA 4.0",    "fonte": "https://commons.wikimedia.org/wiki/File:M%C3%BCnster,_LVM_--_2017_--_9343-7.jpg" }
 }
