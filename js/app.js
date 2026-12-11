@@ -31,13 +31,15 @@ const PREVIA = /[?&]previa\b/.test(location.search);
 const BLOBS = {};
 const foto = (f, sm) => BLOBS[f] ? (sm && BLOBS[f].sm) || BLOBS[f].big : "img/" + (sm ? "sm/" : "") + f;
 const logoSrc = p => BLOBS[String(p).replace(/^img\//, "")]?.big || p;
-/* símbolo da Veltron: três blocos; o do meio recorta os outros dois com um respiro */
-const simbolo = (id, cls = "mk") => `<svg class="${cls}" viewBox="0 0 168 184" aria-hidden="true"><defs><mask id="${id}"><rect x="-10" y="-10" width="190" height="200" fill="#fff"/><rect x="-7" y="41" width="111" height="124" fill="#000"/></mask></defs><g mask="url(#${id})"><rect x="54" width="114" height="55"/><rect x="57" y="128" width="111" height="56"/></g><rect y="48" width="97" height="110"/></svg>`;
+/* símbolo da Veltron: três blocos com respiro constante, vetorizado do logo do painel (04_Design/2026-12-11_logo-veltron_v01) */
+const simbolo = (id, cls = "mk") => `<svg class="${cls}" viewBox="0 0 610 689" aria-hidden="true"><path d="M195 0H610V212H373V163H195Z M0 181H355V333H192V591H0Z M210 477H610V689H210Z"/></svg>`;
 const credito = f => { const c = FOTOS[f]; return c ? `Foto: ${c.autor}, ${c.licenca}` : ""; };
 const cat = id => CFG.categorias.find(c => c.id === id) || { id, nome: id, curto: id, singular: id, foto: "" };
 const ativos = () => IMOVEIS.filter(i => i.status !== "inativo");
 const porCodigo = cod => IMOVEIS.find(i => i.codigo === cod);
 const zap = () => String(CFG.whatsapp || "").replace(/\D/g, "");
+/* número para exibir: 5511966128283 vira (11) 96612-8283 */
+const zapTxt = () => { const n = zap().replace(/^55(?=\d{10,11}$)/, ""); return n.length === 11 ? `(${n.slice(0, 2)}) ${n.slice(2, 7)}-${n.slice(7)}` : n.length === 10 ? `(${n.slice(0, 2)}) ${n.slice(2, 6)}-${n.slice(6)}` : "+" + zap(); };
 const waHref = msg => "https://wa.me/" + zap() + "?text=" + encodeURIComponent(msg);
 /* WhatsApp só aparece quando configurado; sem ele, toda ação de contato leva ao formulário (que envia pelo Netlify Forms) */
 const btnZap = (msg, rotulo, extra = "") => `<a class="btn ${extra}" href="${esc(waHref(msg))}" target="_blank" rel="noopener">${ICON.wa}${esc(rotulo)}</a>`;
@@ -528,7 +530,7 @@ function pgContato() {
   const ct = CFG.contato || {}, sb = CFG.sobre || {};
   /* só aparecem os dados preenchidos em data/config.json; nada de "a definir" para o visitante */
   const linhas = [
-    ["WhatsApp", zap() ? "+" + zap() : "", zap() ? waHref("Olá!") : ""],
+    ["WhatsApp", zap() ? zapTxt() : "", zap() ? waHref("Olá!") : ""],
     ["Telefone", ct.telefone, ct.telefone ? "tel:" + ct.telefone.replace(/[^\d+]/g, "") : ""],
     ["E-mail", ct.email, ct.email ? "mailto:" + ct.email : ""],
     ["Endereço", ct.endereco], ["Horário", ct.horario], ["CRECI", CFG.creci]
@@ -631,7 +633,7 @@ function rodape() {
     <div><h2>Imóveis</h2><ul><li><a href="#locacao" data-reset="locacao">Locação</a></li><li><a href="#venda" data-reset="venda">Venda</a></li><li><a href="#inicio" data-focus-cod>Busca por código</a></li></ul></div>
     <div><h2>Categorias</h2><ul>${CFG.categorias.map(c => `<li><a href="#locacao" data-set-fin="locacao" data-set-tipo="${esc(c.id)}">${esc(c.nome)}</a></li>`).join("")}</ul></div>
     <div><h2>Contato</h2><ul><li><a href="#contato">Enviar mensagem</a></li>
-      ${zap() ? `<li><a href="${esc(waHref("Olá!"))}" target="_blank" rel="noopener">WhatsApp +${esc(zap())}</a></li>` : ""}
+      ${zap() ? `<li><a href="${esc(waHref("Olá!"))}" target="_blank" rel="noopener">WhatsApp ${esc(zapTxt())}</a></li>` : ""}
       ${ct.telefone ? `<li class="muted">${esc(ct.telefone)}</li>` : ""}
       ${ct.email ? `<li><a href="mailto:${esc(ct.email)}">${esc(ct.email)}</a></li>` : ""}</ul></div>
   </div>
